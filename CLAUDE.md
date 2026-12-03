@@ -28,7 +28,7 @@ Single-page app. No routing, no framework, no build-time HTML generation. Vite b
 ```
 src/
   scripts/
-    index.js           # Entry point — wires DOM event listeners, calls initIcons() and load()
+    index.js           # Entry point — wires DOM event listeners, calls initIcons(), initPwa() and load()
     index.test.js      # Tests event listener wiring via mocked actions
     actions.js         # All DOM manipulation and user interaction logic
     actions.test.js    # Tests for all exported actions + private logic

@@ -13,7 +13,8 @@ config.autoAddCss = false;
 
 library.add(faArrowsRotate, faCircleInfo, faCirclePlay, faPenToSquare);
 
-// Swaps index.html's <i class="fa-…"> placeholders for inline SVGs.
+// One-shot conversion of index.html's static markup (no kit, no dom.watch()),
+// so icons added to the DOM later won't be converted.
 export function initIcons() {
   return dom.i2svg();
 }
