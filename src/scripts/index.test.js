@@ -10,22 +10,32 @@ vi.mock("./actions", () => ({
   start: vi.fn(),
 }));
 
+vi.mock("./icons", () => ({
+  initIcons: vi.fn(),
+}));
+
 vi.mock("./pwa", () => ({
   initPwa: vi.fn(),
 }));
 
 describe("index", () => {
   let actions;
+  let icons;
   let pwa;
 
   beforeAll(async () => {
     actions = await import("./actions");
+    icons = await import("./icons");
     pwa = await import("./pwa");
     await import("./index");
   });
 
   it("calls load() on initialisation", () => {
     expect(actions.load).toHaveBeenCalledOnce();
+  });
+
+  it("calls initIcons() on initialisation", () => {
+    expect(icons.initIcons).toHaveBeenCalledOnce();
   });
 
   it("calls initPwa() on initialisation", () => {

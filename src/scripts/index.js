@@ -1,6 +1,8 @@
 import { clear, clearRestart, load, restart, start } from "./actions";
+import { initIcons } from "./icons";
 import { initPwa } from "./pwa";
 
+initIcons();
 initPwa();
 
 document.getElementById("enter-cryptogram").addEventListener("submit", start);

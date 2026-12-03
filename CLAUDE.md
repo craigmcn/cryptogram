@@ -28,7 +28,7 @@ Single-page app. No routing, no framework, no build-time HTML generation. Vite b
 ```
 src/
   scripts/
-    index.js           # Entry point — wires DOM event listeners, calls load()
+    index.js           # Entry point — wires DOM event listeners, calls initIcons() and load()
     index.test.js      # Tests event listener wiring via mocked actions
     actions.js         # All DOM manipulation and user interaction logic
     actions.test.js    # Tests for all exported actions + private logic
@@ -36,6 +36,9 @@ src/
     store.test.js      # Tests for all store operations
     utilities.js       # show/hide/empty DOM helpers
     utilities.test.js  # Tests for all utilities
+    icons.js           # Font Awesome SVG core: registers icons, swaps index.html's <i> placeholders for SVGs
+    icons.test.js      # Every index.html icon becomes a Sharp Duotone Light SVG
+  securityHeaders.test.js # Fails if index.html's inline script and netlify.toml's CSP hash drift apart
   styles/
     albert.css         # Albert CSS — Craig's personal design system (normalize + tokens + layout + components + utilities)
     styles.scss        # App-specific styles, BEM-ish naming, dark mode via @media
@@ -44,6 +47,7 @@ src/
 e2e/
   cryptogram.spec.js   # Playwright E2E — solve/clear/new-puzzle golden paths against a real browser
 index.html             # Static shell — all sections present in HTML, shown/hidden via JS
+netlify.toml           # Netlify build settings + security headers (CSP etc.)
 ```
 
 ### How the app works
@@ -83,6 +87,7 @@ index.html             # Static shell — all sections present in HTML, shown/hi
 | @vitest/eslint-plugin  | ^1            | ESLint globals for test files                                                                                                                     |
 | axe-core               | ^4            | Accessibility checks run directly against jsdom                                                                                                   |
 | @playwright/test       | ^1            | E2E testing (Chromium only), CI-only                                                                                                              |
+| Font Awesome 7 Pro     | ^7            | Icons: `@fortawesome/fontawesome-svg-core` + `sharp-duotone-light-svg-icons` (npm, no kit)                                                        |
 | Husky                  | ^9            | Git hooks                                                                                                                                         |
 
 ## Code style
@@ -122,6 +127,7 @@ This project uses Yarn Berry with the `node-modules` linker. Dependencies are in
 
 - `.yarn/releases/yarn-4.14.1.cjs` — the pinned Yarn binary (committed)
 - `.yarn/cache/` — **not committed** (global cache is used; `enableGlobalCache: true`)
+- `@fortawesome/*` installs from Font Awesome's private registry (`npmScopes` in `.yarnrc.yml`), so `yarn install` needs `FONTAWESOME_NPM_AUTH_TOKEN` set: in your shell locally, as a GitHub Actions secret for CI, and as a Netlify environment variable for deploys
 
 After changing dependencies, commit the updated `yarn.lock` together.
 
@@ -131,6 +137,16 @@ After changing dependencies, commit the updated `yarn.lock` together.
 - `yarn build:netlify` → `netlify/` (root) + `netlify/cryptogram/` (subdirectory for Netlify deployment under `/cryptogram/`); `netlify/` is gitignored
 
 The `base: './'` in [vite.config.ts](vite.config.ts) ensures asset paths are relative.
+
+[netlify.toml](netlify.toml)'s `[build]` runs `yarn build:netlify` and publishes `netlify/`, overriding the dashboard. `www.craigmcn.com/cryptogram/*` is a status-200 proxy to this site's `/cryptogram/`, so it needs the subdirectory build.
+
+## Security headers
+
+[netlify.toml](netlify.toml) sets a CSP plus `nosniff`, `Referrer-Policy` and `Permissions-Policy` on every path (Netlify only; GitHub Pages can't set headers). The CSP lists only directives that differ from `default-src 'self'`: Google Fonts (`@import`ed by albert.css) in `style-src`/`font-src`, and `index.html`'s inline trailing-slash script by SHA-256 hash in `script-src`. There is no `'unsafe-inline'`, so:
+
+- No `style="…"` attributes in `index.html`: put the rule in [styles.scss](src/styles/styles.scss). Setting `element.style` from JS is fine (CSSOM isn't blocked).
+- Font Awesome runs with `config.autoAddCss = false` and its CSS imported in [icons.js](src/scripts/icons.js), not the kit script (which injects `<style>` tags and loads from other origins).
+- Editing the inline script means updating the hash; [securityHeaders.test.js](src/securityHeaders.test.js) fails until you do.
 
 ## PWA
 

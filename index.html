@@ -43,11 +43,6 @@
     <meta name="msapplication-TileColor" content="#005b99" />
     <meta name="theme-color" content="#005b99" />
 
-    <script
-      src="https://kit.fontawesome.com/70070b3b74.js"
-      crossorigin="anonymous"
-      defer
-    ></script>
     <link rel="stylesheet" href="./src/styles/styles.scss" />
     <script type="module" src="./src/scripts/index.js"></script>
   </head>
@@ -81,18 +76,17 @@
       <div class="alert alert--danger alert--overlay" role="alert">
         <div class="alert__icon p-t-xs" aria-hidden="true">
           <!-- <span class="fa-duotone fa-shield-exclamation fa-xl"></span> -->
-          <!-- FontAwesome requires Javascript. This is the FA SVG, with custom
-            font-size and opacity -->
+          <!-- Font Awesome requires JavaScript. This is the FA SVG, inlined; its
+            size comes from .noscript-icon, since the CSP blocks style attributes -->
           <svg
             aria-hidden="true"
             focusable="false"
             data-prefix="fad"
             data-icon="shield-exclamation"
-            class="svg-inline--fa fa-shield-exclamation fa-w-16"
+            class="svg-inline--fa fa-shield-exclamation noscript-icon"
             role="img"
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 512 512"
-            style="font-size: 1.5em"
           >
             <g>
               <path
@@ -126,14 +120,13 @@
             class="form__control"
             spellcheck="false"
             rows="5"
-            style="height: auto"
           ></textarea>
           <button
             class="button button--primary"
             type="submit"
             title="Start solving this new puzzle"
           >
-            <i class="fa-duotone fa-circle-play"></i>
+            <i class="fa-sharp-duotone fa-light fa-circle-play"></i>
             Start
           </button>
         </form>
@@ -182,7 +175,7 @@
           type="button"
           title="Edit the puzzle and restart"
         >
-          <i class="fa-duotone fa-pen-to-square"></i>
+          <i class="fa-sharp-duotone fa-light fa-pen-to-square"></i>
           Edit
         </button>
         <button
@@ -191,7 +184,7 @@
           type="button"
           title="Clear the current solution"
         >
-          <i class="fa-duotone fa-arrows-rotate"></i>
+          <i class="fa-sharp-duotone fa-light fa-arrows-rotate"></i>
           Clear
         </button>
         <button
@@ -212,7 +205,7 @@
       hidden
     >
       <div class="alert__icon p-t-xs">
-        <i class="fa-light fa-circle-info fa-2xl"></i>
+        <i class="fa-sharp-duotone fa-light fa-circle-info fa-2xl"></i>
       </div>
       <div class="alert__text">
         A new version is available.
