@@ -71,7 +71,16 @@ $redDarkMode: #f49090;
   }
 }
 
+/* Form; height reset lives here, not in a style attribute, for the CSP */
+textarea.form__control {
+  height: auto;
+}
+
 /* Icons */
+.noscript-icon {
+  font-size: 1.5em;
+}
+
 .icon {
   display: inline-block;
   height: 1em;
